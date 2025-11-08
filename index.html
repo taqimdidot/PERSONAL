@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusive</title>
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Reset dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            color: rgb(255, 255, 255);
+            background: #000;
+            -webkit-user-select: none; /* Mencegah pemilihan teks */
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Container Utama */
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 120px;
+        }
+
+        /* Video Latar Belakang */
+        .background-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            preload: auto; /* Preload video */
+        }
+
+        /* Overlay untuk menggelapkan video */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0);
+            z-index: -1;
+        }
+
+        /* Teks Utama */
+        .text-content {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .text-content h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .text-content h1 i {
+            color: #00BFFF;
+            margin-left: 10px;
+        }
+
+        .text-content p {
+            font-size: 1rem;
+        }
+
+        /* Tombol di Bawah */
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 90%;
+            max-width: 300px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            background-color: #000000;
+            text-decoration: none;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .button i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .button-secondary {
+            background-color: #000000;
+        }
+
+        .button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+
+    <script>
+        // Mencegah klik kanan
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        });
+
+        // Mencegah penggunaan shortcut keyboard Ctrl+U dan Ctrl+C
+        document.addEventListener('keydown', function (e) {
+            if ((e.ctrlKey && e.key === 'u') || (e.ctrlKey && e.key === 'c')) {
+                e.preventDefault();
+            }
+        });
+
+        // Mencegah Developer Tools dengan deteksi ukuran jendela
+        var isDevToolsOpen = false;
+        setInterval(function() {
+            var devTools = window.outerHeight - window.innerHeight > 100 || window.outerWidth - window.innerWidth > 100;
+            if (devTools) {
+                isDevToolsOpen = true;
+                alert('Developer Tools is disabled!');
+                window.location.reload(); // Reload halaman untuk menghindari penggunaan DevTools
+            }
+        }, 1000);
+    </script>
+</head>
+<body>
+    <div class="container">
+        <video class="background-video" autoplay muted loop preload="auto">
+            <source src="bg.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <div class="overlay"></div>
+
+        <div class="text-content">
+            <h1>My Personal Page <i class="fa-solid fa-check-circle"></i></h1>
+            <p>Discover the mystery ⭐</p>
+        </div>
+
+        <div class="button-container">
+            <a href="https://vozkn.briillantdates.net/?utm_source=da57dc555e50572d&s1=74105&s2=1191220&s3=HOKI_G&click_id=TOUROK_X_JIEMBOT&j1=1" class="button">
+                <i class="fa-solid fa-video"></i> Watch Now 🔓🔞
+            </a>
+            <a href="https://vozkn.briillantdates.net/?utm_source=da57dc555e50572d&s1=74105&s2=1191220&s3=HOKI_G&click_id=TOUROK_X_JIEMBOT&j1=1" class="button button-secondary">
+                <i class="fa-brands fa-telegram"></i> Click To Continue 📲
+            </a>
+        </div>
+    </div>
+</body>
+</html>
